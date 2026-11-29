@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const profile = JSON.parse(
@@ -88,7 +89,13 @@ const template = readFileSync(
   new URL("../template.html", import.meta.url),
   "utf8",
 );
+function assetUrl(file) {
+  const bytes = readFileSync(new URL("../docs/" + file, import.meta.url));
+  return file + "?v=" + createHash("sha256").update(bytes).digest("hex").slice(0, 12);
+}
 const parts = {
+  stylesheet: assetUrl("reader.css"),
+  script: assetUrl("reader.js"),
   index,
   sections,
   count,
