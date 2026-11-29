@@ -29,7 +29,7 @@ function filter() {
   const party = form.querySelector("#party").value;
   let count = 0;
   for (const { section, link, articles } of groups) {
-    let matches = 0;
+    const matches = new Set();
     for (const { article, versions } of articles) {
       let visible = false;
       for (const { element, pairs, text } of versions) {
@@ -44,11 +44,11 @@ function filter() {
         if (!element.hidden) visible = true;
       }
       article.hidden = !visible;
-      if (visible) matches++;
+      if (visible) matches.add(article.dataset.rule);
     }
-    section.hidden = link.hidden = matches === 0;
-    link.querySelector("small").textContent = matches;
-    count += matches;
+    section.hidden = link.hidden = matches.size === 0;
+    link.querySelector("small").textContent = matches.size;
+    count += matches.size;
   }
   status.hidden = !(type || cls || query || force || party);
   status.textContent = count
@@ -84,8 +84,14 @@ index.addEventListener("click", (event) => {
 
 function revealRuleSet(hash) {
   const target = document.getElementById(hash.slice(1));
-  const group = target?.closest(".family")?.querySelector(".ruleset");
-  if (group) group.open = true;
+  const section = target?.closest(".family");
+  if (!section) return;
+  section.querySelector(".ruleset").open = true;
+  if (target.hidden && target.dataset.rule) {
+    const visible = [...section.querySelectorAll("article:not([hidden])")]
+      .find(article => article.dataset.rule === target.dataset.rule);
+    visible?.scrollIntoView();
+  }
 }
 window.addEventListener("hashchange", () => revealRuleSet(location.hash));
 revealRuleSet(location.hash);

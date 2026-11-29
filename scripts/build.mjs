@@ -48,6 +48,7 @@ const groups = Object.entries(profile.groups)
     name: group.name,
     rules: Object.entries(group.rules).sort(([a], [b]) => a.localeCompare(b)),
   }));
+const forces = ["MUST", "MUST NOT", "SHOULD", "SHOULD NOT", "MAY"];
 const allVersions = groups.flatMap((group) =>
   group.rules.flatMap(([, variants]) => variants.map((v) => v.rule)),
 );
@@ -65,6 +66,7 @@ function profileLabel(profiles) {
 const count = groups.reduce((sum, group) => sum + group.rules.length, 0);
 function renderVersion(
   id,
+  anchor,
   profiles,
   {
     name,
@@ -91,12 +93,28 @@ function renderVersion(
     : "";
   return `<div class="version" data-profiles="${escape(profiles.join("|"))}" data-force="${escape(force)}" data-affects="${escape(metadata.affects.join("|"))}">
     <span class="profile-label">${escape(profileLabel(profiles))}</span><details><summary class="rule-id" aria-label="${ruleId}, supporting details">${ruleId}</summary>
-    <div class="annotations"><a href="#${ruleId}">Permalink to ${ruleId}</a>${fields(metadata)}</div></details>
+    <div class="annotations"><a href="#${escape(anchor)}">Permalink to ${ruleId}</a>${fields(metadata)}</div></details>
     <h3>${escape(name)}</h3><p>${escape(statement)}</p>${continuation}${inlineNotes}
   </div>`;
 }
-function renderRule([id, variants]) {
-  return `<article id="${escape(id)}">${variants.map((v) => renderVersion(id, v.profiles, v.rule)).join("")}</article>`;
+function renderRules(rules) {
+  const buckets = new Map(forces.map(force => [force, []]));
+  for (const [id, variants] of rules) {
+    const byForce = Map.groupBy(variants, variant => variant.rule.force);
+    let first = true;
+    for (const force of byForce.keys()) {
+      if (!buckets.has(force)) throw new Error("Unknown force for " + id + ": " + force);
+    }
+    for (const force of forces) {
+      const versions = byForce.get(force);
+      if (!versions) continue;
+      const anchor = first ? id : id + "--" + force.toLowerCase().replaceAll(" ", "-");
+      const content = versions.map(v => renderVersion(id, anchor, v.profiles, v.rule)).join("");
+      buckets.get(force).push(`<article id="${escape(anchor)}" data-rule="${escape(id)}">${content}</article>`);
+      first = false;
+    }
+  }
+  return [...buckets.values()].flat().join("");
 }
 const index = groups
   .map(
@@ -107,10 +125,9 @@ const index = groups
 const sections = groups
   .map(
     ({ key, name, rules }) =>
-      `<section id="${key}" class="family"><details class="ruleset" open><summary><h2><span>${key}</span>${escape(name)}</h2></summary>${rules.map(renderRule).join("")}</details></section>`,
+      `<section id="${key}" class="family"><details class="ruleset" open><summary><h2><span>${key}</span>${escape(name)}</h2></summary>${renderRules(rules)}</details></section>`,
   )
   .join("");
-const forces = [...new Set(allVersions.map((rule) => rule.force))].sort();
 const template = readFileSync(
   new URL("../template.html", import.meta.url),
   "utf8",
