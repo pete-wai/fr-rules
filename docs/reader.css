@@ -453,3 +453,18 @@ article .rule-id:hover {
     grid-column: 1/-1;
   }
 }
+
+.ruleset > summary { display:block; list-style:none; cursor:pointer; }
+.ruleset > summary::-webkit-details-marker { display:none; }
+.ruleset > summary:hover h2 { color:var(--blue); }
+.ruleset > summary h2::after {
+  content:"";
+  flex:0 0 .38em;
+  height:.38em;
+  margin:auto .2em auto auto;
+  border:solid var(--blue);
+  border-width:0 2px 2px 0;
+  transform:rotate(-45deg);
+}
+.ruleset[open] > summary h2::after { transform:rotate(45deg); }
+.family:has(> .ruleset:not([open])) { margin-bottom:1rem; }

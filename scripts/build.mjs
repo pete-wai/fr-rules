@@ -107,7 +107,7 @@ const index = groups
 const sections = groups
   .map(
     ({ key, name, rules }) =>
-      `<section id="${key}" class="family"><h2><span>${key}</span>${escape(name)}</h2>${rules.map(renderRule).join("")}</section>`,
+      `<section id="${key}" class="family"><details class="ruleset" open><summary><h2><span>${key}</span>${escape(name)}</h2></summary>${rules.map(renderRule).join("")}</details></section>`,
   )
   .join("");
 const forces = [...new Set(allVersions.map((rule) => rule.force))].sort();

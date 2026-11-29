@@ -76,5 +76,16 @@ function sizeIndex() {
 sizeIndex();
 narrow.addEventListener("change", sizeIndex);
 index.addEventListener("click", (event) => {
-  if (narrow.matches && event.target.closest("a")) index.open = false;
+  const link = event.target.closest("a");
+  if (!link) return;
+  revealRuleSet(link.hash);
+  if (narrow.matches) index.open = false;
 });
+
+function revealRuleSet(hash) {
+  const target = document.getElementById(hash.slice(1));
+  const group = target?.closest(".family")?.querySelector(".ruleset");
+  if (group) group.open = true;
+}
+window.addEventListener("hashchange", () => revealRuleSet(location.hash));
+revealRuleSet(location.hash);
