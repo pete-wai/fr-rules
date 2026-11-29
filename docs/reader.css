@@ -410,3 +410,14 @@ article .rule-id:hover {
     width: 100%;
   }
 }
+
+.rule-notes {
+  max-width: 72ch;
+  margin-top: .75rem;
+  border-left: 2px solid var(--line);
+  padding-left: 1rem;
+  color: #394354;
+  font: 1rem/1.55 Georgia, "Times New Roman", serif;
+}
+.rule-notes p { margin: 0; }
+.rule-notes p + p { margin-top: .5rem; }

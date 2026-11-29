@@ -54,6 +54,8 @@ function renderRule([
     name,
     statement,
     force,
+    note,
+    notes,
     following_information,
     following_information_bullets,
     ...metadata
@@ -64,10 +66,15 @@ function renderRule([
     .filter(Boolean)
     .map(valueHtml)
     .join("");
+  const paragraphs = [note, ...(notes ?? [])]
+    .filter(Boolean)
+    .map(text => `<p>${valueHtml(text)}</p>`)
+    .join("");
+  const inlineNotes = paragraphs ? `<aside class="rule-notes" aria-label="Notes">${paragraphs}</aside>` : "";
   return `<article id="${ruleId}" data-force="${escape(force)}" data-affects="${escape(metadata.affects.join("|"))}">
     <details><summary class="rule-id" aria-label="${ruleId}, supporting details">${ruleId}</summary>
     <div class="annotations"><a href="#${ruleId}">Permalink to ${ruleId}</a>${fields(metadata)}</div></details>
-    <h3>${escape(name)}</h3><p>${escape(statement)}</p>${continuation}
+    <h3>${escape(name)}</h3><p>${escape(statement)}</p>${continuation}${inlineNotes}
   </article>`;
 }
 const index = groups
