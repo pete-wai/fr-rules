@@ -58,7 +58,16 @@ function renderRule([
     ...metadata
   },
 ]) {
-  return `<article id="${escape(id)}" data-force="${escape(force)}"><header><a class="rule-id" href="#${escape(id)}">${escape(id)}</a><span class="force">${escape(force)}</span></header><h3>${escape(name)}</h3><p>${escape(statement)}</p>${[following_information, following_information_bullets].filter(Boolean).map(valueHtml).join("")}<details><summary>Rule details</summary>${fields(metadata)}</details></article>`;
+  const ruleId = escape(id);
+  const continuation = [following_information, following_information_bullets]
+    .filter(Boolean)
+    .map(valueHtml)
+    .join("");
+  return `<article id="${ruleId}" data-force="${escape(force)}">
+    <details><summary class="rule-id" aria-label="${ruleId}, supporting details">${ruleId}</summary>
+    <div class="annotations"><a href="#${ruleId}">Permalink to ${ruleId}</a>${fields(metadata)}</div></details>
+    <h3>${escape(name)}</h3><p>${escape(statement)}</p>${continuation}
+  </article>`;
 }
 const index = groups
   .map(
