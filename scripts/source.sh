@@ -9,5 +9,6 @@ git -C "$work" fetch -q --depth=1 https://github.com/FedRAMP/rules.git "$revisio
 git -C "$work" checkout -q --detach FETCH_HEAD
 bun install --cwd "$work/tools" --frozen-lockfile
 bun "$work/tools/export-profile.ts" 20x A > "$work/profile.json"
-jq --arg revision "$revision" '{revision:$revision, version:.info.version, baseline:.info.meta.baseline, FRR}' "$work/profile.json" > "$work/reader.json"
+cp scripts/affected-parties.ts "$work/tools/reader-affected-parties.ts"
+bun "$work/tools/reader-affected-parties.ts" "$work/profile.json" "$revision" > "$work/reader.json"
 mv "$work/reader.json" data/profile.json

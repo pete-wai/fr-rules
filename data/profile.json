@@ -5,48 +5,165 @@
   "FRR": {
     "AFC": {
       "info": {
-        "name": "Addressing FedRAMP Communication",
-        "short_name": "AFC",
-        "web_name": "addressing-fedramp-communication",
-        "purpose": "The Addressing FedRAMP Communication rules (formerly FedRAMP Security Inbox) ensure FedRAMP can reliably contact the security and compliance staff responsible for every FedRAMP-authorized cloud service offering. These rules also set expectations for urgent communications, response time testing, and routing important messages separately from general support or customer service channels.",
-        "status": "stable",
-        "tag": "assurance",
-        "effective": {
-          "is": "required",
-          "current_status": "Consolidated Rules for 2026",
-          "date": {
-            "obtain": "2026-01-05",
-            "maintain": "2026-01-05",
-            "grace": {
-              "default": "2026-07-01",
-              "until_next_assessment": false
-            }
-          }
-        },
-        "subsets": {
-          "CSO": {
-            "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers with any type of FedRAMP Certification.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          }
-        }
+        "name": "Addressing FedRAMP Communication"
       },
       "data": {
         "all": {
+          "FRP": {
+            "AFC-FRP-VRE": {
+              "name": "Verified Emails",
+              "statement": "FedRAMP MUST send messages to cloud service providers using an official @fedramp.gov or @gsa.gov email address with properly configured Sender Policy Framework (SPF), DomainKeys Identified Mail (DKIM), and Domain-based Message Authentication Reporting and Conformance (DMARC) email authentication.",
+              "note": "Anyone at GSA can send email from @fedramp.gov or @gsa.gov - FedRAMP team members will typically have \"FedRAMP\" or \"F20B\" in their name but this is not universal or enforceable. The nature of government enterprise IT services makes it difficult for FedRAMP to isolate FedRAMP-specific team members with enforceable identifiers.",
+              "force": "MUST",
+              "affects": [
+                "FedRAMP"
+              ],
+              "terms": [],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AFC-FRP-CDS": {
+              "name": "Criticality Designators",
+              "statement": "FedRAMP MUST convey the criticality of the message in the subject line, IF the message requires an elevated reaction, using one of the following designators:",
+              "following_information": [
+                "**Emergency:** There is a potential incident or crisis such that FedRAMP requires an extremely urgent reaction; emergency messages will contain aggressive timeframes for reaction and failure to meet these timeframes will result in corrective action.",
+                "**Emergency Test:** FedRAMP requires an extremely urgent reaction to confirm the functionality and effectiveness of the FedRAMP Security Inbox; emergency test messages will contain aggressive timeframes for reaction and failure to meet these timeframes will result in corrective action.",
+                "**Important:** There is an important issue that FedRAMP requires the cloud service provider to address; important messages will contain reasonable timeframes for reaction and failure to meet these timeframes may result in corrective action."
+              ],
+              "note": "Messages sent by FedRAMP without one of these designators are considered general communications and do not require an elevated reaction; these may be resolved in the normal course of business by the cloud service provider.",
+              "force": "MUST",
+              "affects": [
+                "FedRAMP"
+              ],
+              "terms": [
+                "FedRAMP Security Inbox",
+                "Incident"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AFC-FRP-UFS": {
+              "name": "Use FedRAMP_Security Email in Emergencies",
+              "statement": "FedRAMP MUST send Emergency and Emergency Test designated messages from fedramp_security@gsa.gov OR fedramp_security@fedramp.gov.",
+              "force": "MUST",
+              "affects": [
+                "FedRAMP"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AFC-FRP-PNT": {
+              "name": "Public Notice of Emergency Tests",
+              "statement": "FedRAMP MUST post a public notice at least 10 business days in advance of sending an Emergency Test message; such notices MUST include explanation of the likely expected actions and timeframes for the Emergency Test message.",
+              "notes": [
+                "Public notice may include blog posts, social media posts, announcements during Community Updates, or e-blasts.",
+                "As this process matures, additional confirmed options may become available."
+              ],
+              "force": "MUST",
+              "affects": [
+                "FedRAMP"
+              ],
+              "timeframe_type": "bizdays",
+              "timeframe_num": 10,
+              "notification": [
+                {
+                  "party": "Everyone",
+                  "method": "web",
+                  "target": "https://www.fedramp.gov/notices",
+                  "name": "FedRAMP Public Notices"
+                }
+              ],
+              "terms": [
+                "Likely"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AFC-FRP-RQA": {
+              "name": "Required Actions",
+              "statement": "FedRAMP MUST clearly specify the required actions in the body of messages that require an elevated reaction.",
+              "force": "MUST",
+              "affects": [
+                "FedRAMP"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AFC-FRP-ERT": {
+              "name": "Elevated Reaction Timeframes",
+              "statement": "FedRAMP MUST clearly specify the expected timeframe for completing required actions in the body of messages that require an elevated reaction; timeframes for actions will vary depending on the situation but the default timeframes to provide an estimated resolution time for Emergency and Emergency Test designated messages will be as follows:",
+              "following_information": [
+                "**Class D:** within 12 hours",
+                "**Class C:** by 3:00 p.m. Eastern Time on the 2nd business day",
+                "**Class B:** by 3:00 p.m. Eastern Time on the 3rd business day",
+                "**Class A:** by 3:00 p.m. Eastern Time on the 5th business day"
+              ],
+              "note": "FedRAMP Class D Certified cloud service providers are expected to address Emergency messages (including tests) from FedRAMP with a reaction time appropriate to operating a service where failure to react rapidly might have a severe or debilitating customer effect on the U.S. Government; some Emergency messages may require faster reaction and all such messages should be addressed as quickly as possible.",
+              "force": "MUST",
+              "affects": [
+                "FedRAMP"
+              ],
+              "terms": [
+                "Debilitating Customer Effect",
+                "FedRAMP Certified"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AFC-FRP-COR": {
+              "name": "Explain Corrective Actions",
+              "statement": "FedRAMP MUST clearly specify the corrective actions that will result from failure to complete the required actions in the body of messages that require an elevated reaction; such actions may vary from negative ratings in the FedRAMP Marketplace to suspension of FedRAMP Certification depending on the severity of the event.",
+              "force": "MUST",
+              "affects": [
+                "FedRAMP"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AFC-FRP-RPM": {
+              "name": "Reaction Metrics",
+              "statement": "FedRAMP MAY track and publicly share the time required by cloud service providers to take the actions specified in messages that require an elevated reaction.",
+              "force": "MAY",
+              "affects": [
+                "FedRAMP"
+              ],
+              "terms": [],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            }
+          },
           "CSO": {
             "AFC-CSO-INB": {
               "name": "Maintain a FedRAMP Security Inbox",
@@ -245,50 +362,441 @@
         }
       }
     },
-    "CCM": {
+    "AGU": {
       "info": {
-        "name": "Collaborative Continuous Monitoring",
-        "short_name": "CCM",
-        "web_name": "collaborative-continuous-monitoring",
-        "purpose": "The Collaborative Continuous Monitoring rules help agencies use shared, current authorization information from providers as part of each agency's own Information Security Continuous Monitoring strategy. These rules reduce unnecessary manual burden by encouraging automated monitoring and review while allowing each agency to make its own risk-based decisions about ongoing authorization.",
-        "status": "stable",
-        "tag": "assurance",
-        "subsets": {
-          "OCR": {
-            "name": "Ongoing Certification Reports",
-            "description": "These rules for Ongoing Certification Reports apply to providers with any type of FedRAMP Certification.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
+        "name": "Agency Use of FedRAMP Certified Cloud Services"
+      },
+      "data": {
+        "all": {
+          "AGC": {
+            "AGU-AGC-AIP": {
+              "name": "Agency Internal Policies",
+              "statement": "Agencies MUST maintain agency-wide policy that aligns with the requirements in OMB Memorandum M-24-15.",
+              "force": "MUST",
               "affects": [
-                "Providers"
+                "Agencies"
+              ],
+              "terms": [],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-AGC-NAA": {
+              "name": "Notify FedRAMP After Authorization",
+              "statement": "Agencies MUST notify FedRAMP upon authorizing the use of a cloud service within the scope of FedRAMP, supplying at least the following information:",
+              "following_information": [
+                "A copy of the agency's Authorization to Operate letter for the information system leveraging the cloud service, following agency policy and templates.",
+                "All other supplemental information requested in the Submit an ATO Letter form by FedRAMP."
+              ],
+              "force": "MUST",
+              "affects": [
+                "Agencies"
+              ],
+              "notification": [
+                {
+                  "party": "FedRAMP",
+                  "method": "form",
+                  "target": "https://help.fedramp.gov/hc/en-us/requests/new?ticket_form_id=51447926193691",
+                  "name": "Submit an ATO Letter"
+                }
+              ],
+              "terms": [],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-AGC-GRC": {
+              "name": "Governance, Risk, and Compliance Tools",
+              "statement": "Agencies MUST ensure that internal governance, risk, compliance, and inventory tools can produce and ingest machine-readable artifacts using formats identified by FedRAMP, including at least:",
+              "following_information": [
+                "Open Security Controls Assessment Language (OSCAL)",
+                "JSON"
+              ],
+              "force": "MUST",
+              "affects": [
+                "Agencies"
+              ],
+              "terms": [
+                "Artifacts",
+                "Machine-Readable"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-AGC-NAI": {
+              "name": "Notify Additional Information Requests",
+              "statement": "Agencies MUST notify FedRAMP after requesting any additional information or materials from a FedRAMP Certified cloud service offering beyond those required by FedRAMP.",
+              "note": "Agencies are expected to notify FedRAMP under OMB Memorandum M-24-15 section IV (a).",
+              "force": "MUST",
+              "affects": [
+                "Agencies"
+              ],
+              "notification": [
+                {
+                  "party": "FedRAMP",
+                  "method": "form",
+                  "target": "https://help.fedramp.gov/hc/en-us/requests/new?ticket_form_id=51822364715035",
+                  "name": "[For Agencies] Additional Information, Security Requirements, or Certification Change, or After Request Form"
+                }
+              ],
+              "terms": [
+                "Cloud Service Offering",
+                "FedRAMP Certified"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-AGC-NAR": {
+              "name": "No Additional Security Requirements",
+              "statement": "Agencies MUST NOT require additional information or materials from FedRAMP Certified cloud service offerings beyond those required by FedRAMP UNLESS the head of the agency or an authorized delegate determines there is a demonstrable need and notifies FedRAMP; this does not apply to seeking clarification or asking general questions about FedRAMP Certification Data.",
+              "note": "This is related to the Presumption of Adequacy for a FedRAMP Certification and notification is mandated by OMB Memorandum M-24-15 section IV (a).",
+              "force": "MUST NOT",
+              "affects": [
+                "Agencies"
+              ],
+              "notification": [
+                {
+                  "party": "FedRAMP",
+                  "method": "email",
+                  "target": "info@fedramp.gov",
+                  "name": "info@fedramp.gov"
+                }
+              ],
+              "terms": [
+                "Certification Data",
+                "Cloud Service Offering",
+                "FedRAMP Certified"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-AGC-TPP": {
+              "name": "No Certification Type or Path Preferences",
+              "statement": "Agencies MUST NOT require cloud service offerings to obtain or maintain a specific FedRAMP Certification Type or FedRAMP Certification Path, UNLESS the head of the agency or an authorized delegate determines there is a demonstrable need and notifies FedRAMP.",
+              "note": "This is related to the Presumption of Adequacy for a FedRAMP Certification and notification is mandated by OMB Memorandum M-24-15 section IV (a).",
+              "force": "MUST NOT",
+              "affects": [
+                "Agencies"
+              ],
+              "notification": [
+                {
+                  "party": "FedRAMP",
+                  "method": "email",
+                  "target": "info@fedramp.gov",
+                  "name": "info@fedramp.gov"
+                }
+              ],
+              "terms": [
+                "Certification Path",
+                "Certification Type",
+                "Cloud Service Offering",
+                "FedRAMP Certified"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-AGC-WKG": {
+              "name": "FedRAMP Working Groups",
+              "statement": "Agencies SHOULD participate in FedRAMP working groups, communities of practice, and stakeholder engagements to supply feedback and align practices across government.",
+              "force": "SHOULD",
+              "affects": [
+                "Agencies"
+              ],
+              "terms": [],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-AGC-LIA": {
+              "name": "Agency Liaison Program",
+              "statement": "Agencies SHOULD assign at least 1 federal employee to be an active participant in the FedRAMP Agency Liaison program.",
+              "reference": "Agency Liaison Program",
+              "reference_url": "https://www.fedramp.gov/2026/agencies/support/liaisons",
+              "force": "SHOULD",
+              "affects": [
+                "Agencies"
+              ],
+              "terms": [],
+              "updated": [
+                {
+                  "date": "2026-09-13",
+                  "comment": "Fixed broken reference URL for the Agency Liaison Program."
+                },
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-AGC-SIN": {
+              "name": "Shared FedRAMP Inbox",
+              "statement": "Agencies SHOULD establish and maintain a dedicated shared FedRAMP agency inbox to serve as the official point of contact for communications between FedRAMP and the agency.",
+              "note": "A shared FedRAMP agency inbox may follow an agency-specific format such as agency-fedramp@agency.gov.",
+              "force": "SHOULD",
+              "affects": [
+                "Agencies"
+              ],
+              "terms": [],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            }
+          },
+          "USE": {
+            "AGU-USE-ABU": {
+              "name": "Authorization Before Use",
+              "statement": "Agencies MUST complete the Authorization to Operate process for federal information systems that use FedRAMP Certified cloud service offerings.",
+              "note": "FedRAMP provides technical assistance to help agencies navigate this process.",
+              "reference": "Using a FedRAMP Certified Cloud Service Offering",
+              "reference_url": "https://www.fedramp.gov/2026/agencies/use",
+              "force": "MUST",
+              "affects": [
+                "Agencies"
+              ],
+              "terms": [
+                "Cloud Service Offering",
+                "FedRAMP Certified"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-USE-RCF": {
+              "name": "Resolve Certification Package Conflicts",
+              "statement": "Agencies MUST collaborate with FedRAMP when discrepancies or conflicts arise between agency-specific security determinations and the FedRAMP Certification Package.",
+              "force": "MUST",
+              "affects": [
+                "Agencies"
+              ],
+              "terms": [
+                "Certification Package"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-USE-RSG": {
+              "name": "Review Secure Configuration Guides",
+              "statement": "Agencies MUST review the Secure Configuration Guides supplied by Providers and configure relevant security settings.",
+              "force": "MUST",
+              "affects": [
+                "Agencies"
+              ],
+              "controls": [
+                "cm-10",
+                "cm-5",
+                "cm-6",
+                "ia-11"
+              ],
+              "terms": [],
+              "updated": [
+                {
+                  "date": "2026-10-13",
+                  "comment": "Updated control mappings: added cm-10, cm-5, cm-6, ia-11."
+                },
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-USE-AFR": {
+              "name": "Accept FedRAMP Rules",
+              "statement": "Agencies MUST allow FedRAMP Certified cloud service offerings to follow FedRAMP rules.",
+              "force": "MUST",
+              "affects": [
+                "Agencies"
+              ],
+              "terms": [
+                "Cloud Service Offering",
+                "FedRAMP Certified"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-USE-NFC": {
+              "name": "Notify FedRAMP of Monitoring Concerns",
+              "statement": "Agencies MUST notify FedRAMP if information presented in an Ongoing Certification Report, Quarterly Review, or other FedRAMP Certification Data causes significant concerns for the authorizing official that would likely result in rescission of their Authorization to Operate.",
+              "note": "Agencies are expected to notify FedRAMP under OMB Memorandum M-24-15 section IV (a).",
+              "force": "MUST",
+              "affects": [
+                "Agencies"
+              ],
+              "notification": [
+                {
+                  "party": "FedRAMP",
+                  "method": "form",
+                  "target": "https://help.fedramp.gov/hc/en-us/requests/new?ticket_form_id=51821301979547",
+                  "name": "Report Concerns on Ongoing Certifications"
+                }
+              ],
+              "terms": [
+                "Certification Data",
+                "FedRAMP Certification Report",
+                "Likely",
+                "Ongoing Certification",
+                "Ongoing Certification Report (OCR)",
+                "Quarterly Review"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-USE-ROR": {
+              "name": "Review Ongoing Certification Reports",
+              "statement": "Agencies SHOULD review each Ongoing Certification Report to understand how changes to the cloud service offering may impact the risk tolerance documented in the agency Authorization to Operate for the federal information system that includes the cloud service offering in its boundary.",
+              "note": "This agency review supports agency responsibilities under 44 USC § 35, OMB Circular A-130, FIPS-200, and OMB Memorandum M-24-15.",
+              "force": "SHOULD",
+              "affects": [
+                "Agencies"
+              ],
+              "terms": [
+                "Cloud Service Offering",
+                "FedRAMP Certification Report",
+                "Ongoing Certification",
+                "Ongoing Certification Report (OCR)"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-USE-DSO": {
+              "name": "Designate Senior Official",
+              "statement": "Agencies SHOULD designate a federal senior information security official to review Ongoing Certification Reports and represent the agency at Quarterly Reviews for cloud service offerings included in agency information systems.",
+              "force": "SHOULD",
+              "affects": [
+                "Agencies"
+              ],
+              "terms": [
+                "Cloud Service Offering",
+                "Ongoing Certification",
+                "Quarterly Review"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-USE-NPC": {
+              "name": "Notify Provider of Concerns",
+              "statement": "Agencies SHOULD formally notify the cloud service provider if information presented in an Ongoing Certification Report, Quarterly Review, or other FedRAMP Certification Data causes significant concerns for the authorizing official that would likely result in rescission of their Authorization to Operate.",
+              "force": "SHOULD",
+              "affects": [
+                "Agencies"
+              ],
+              "notification": [
+                {
+                  "party": "Provider",
+                  "method": "varies",
+                  "target": "varies by provider",
+                  "name": "The provider's security contact email or form."
+                }
+              ],
+              "terms": [
+                "Certification Data",
+                "FedRAMP Certification Report",
+                "Likely",
+                "Ongoing Certification",
+                "Ongoing Certification Report (OCR)",
+                "Quarterly Review"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-USE-RIR": {
+              "name": "Review All Information Resources",
+              "statement": "Agencies SHOULD consider third-party information resources used by the cloud service offering during initial and ongoing authorization activities.",
+              "force": "SHOULD",
+              "affects": [
+                "Agencies"
+              ],
+              "terms": [
+                "Cloud Service Offering",
+                "Information Resource",
+                "Third-Party Information Resource"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AGU-USE-CLA": {
+              "name": "Using FedRAMP Class A Certifications",
+              "statement": "Agencies SHOULD NOT authorize the use of a FedRAMP Class A Certified cloud service offering for more than 12 months UNLESS the cloud service offering is actively seeking a FedRAMP Class B, C, or D Certification.",
+              "force": "SHOULD NOT",
+              "affects": [
+                "Agencies"
+              ],
+              "terms": [
+                "Cloud Service Offering",
+                "FedRAMP Certified"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
               ]
             }
           }
-        },
-        "20x": {
-          "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
-            "date": {
-              "obtain": "2026-07-04",
-              "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
-              "grace": {
-                "default": "2027-01-01",
-                "until_next_assessment": true
-              }
-            }
-          }
         }
+      }
+    },
+    "CCM": {
+      "info": {
+        "name": "Collaborative Continuous Monitoring"
       },
       "data": {
         "all": {
@@ -422,67 +930,7 @@
     },
     "CDS": {
       "info": {
-        "name": "Certification Data Sharing",
-        "short_name": "CDS",
-        "web_name": "certification-data-sharing",
-        "purpose": "The Certification Data Sharing rules allow providers to store and share FedRAMP Certification Data through the platform they choose as long as it follows FedRAMP rules for access, accuracy, and transparency. This helps customers and the public review consistent, current security and compliance information while recognizing that the information usually remains the provider's intellectual property and is not federal information.",
-        "status": "stable",
-        "tag": "boundary",
-        "subsets": {
-          "CSO": {
-            "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers for FedRAMP Certifications of any type.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          },
-          "UTC": {
-            "name": "Using a Trust Center",
-            "description": "These rules apply to providers that are using a FedRAMP-compatible trust center instead of USDA Connect; they DO NOT apply to providers using USDA Connect.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          }
-        },
-        "20x": {
-          "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
-            "date": {
-              "obtain": "2026-07-04",
-              "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
-              "grace": {
-                "default": "2027-01-01",
-                "until_next_assessment": true
-              }
-            }
-          }
-        }
+        "name": "Certification Data Sharing"
       },
       "data": {
         "all": {
@@ -876,48 +1324,7 @@
     },
     "CMU": {
       "info": {
-        "name": "Cryptographic Module Use",
-        "short_name": "CMU",
-        "web_name": "cryptographic-module-use",
-        "purpose": "The Cryptographic Module Use rules clarify how providers should select and use cryptographic modules. These rules allow risk-based decisions for some services while still encouraging validated cryptographic modules whenever they are technically feasible and reasonable.",
-        "status": "stable",
-        "tag": "boundary",
-        "subsets": {
-          "CSO": {
-            "name": "Cloud Service Provider Responsibilities",
-            "description": "These rules apply to providers for FedRAMP Certifications.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          }
-        },
-        "20x": {
-          "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
-            "date": {
-              "obtain": "2026-07-04",
-              "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
-              "grace": {
-                "default": "2027-01-01",
-                "until_next_assessment": true
-              }
-            }
-          }
-        }
+        "name": "Cryptographic Module Use"
       },
       "data": {
         "all": {
@@ -967,48 +1374,7 @@
     },
     "CPO": {
       "info": {
-        "name": "Certification Package Overview",
-        "short_name": "CPO",
-        "web_name": "certification-package-overview",
-        "purpose": "The Certification Package Overview rules outline the expectations for a simple overview of the cloud service offering that must be included within a FedRAMP Certification Package. This overview replaces the historically required base System Security Plan for FedRAMP Rev5 and is intended to provide a clear, concise, and consistent summary of the offering and the information included in the package to help customers understand the offering at a high level.",
-        "status": "stable",
-        "tag": "materials",
-        "subsets": {},
-        "20x": {
-          "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
-            "date": {
-              "obtain": "2026-07-04",
-              "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
-              "grace": {
-                "default": "2027-01-01",
-                "until_next_assessment": true
-              }
-            }
-          },
-          "subsets": {
-            "CSX": {
-              "name": "20x-Specific Provider Responsibilities",
-              "description": "These rules apply to providers for FedRAMP 20x Certifications.",
-              "applicability": {
-                "types": [
-                  "20x"
-                ],
-                "paths": [
-                  "Program"
-                ],
-                "classes": [
-                  "A"
-                ],
-                "affects": [
-                  "Providers"
-                ]
-              }
-            }
-          }
-        }
+        "name": "Certification Package Overview"
       },
       "data": {
         "20x": {
@@ -1043,124 +1409,7 @@
     },
     "FRC": {
       "info": {
-        "name": "FedRAMP Certification",
-        "short_name": "FRC",
-        "web_name": "fedramp-certification",
-        "purpose": "This ruleset explains how cloud service offerings obtain and maintain FedRAMP Certification across certification classes and paths.",
-        "status": "stable",
-        "tag": "core",
-        "subsets": {
-          "CSO": {
-            "name": "General Provider Responsibilities",
-            "description": "These rules apply to cloud service providers obtaining and maintaining any FedRAMP Certification.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          },
-          "CLA": {
-            "name": "20x Class A-Specific Provider Responsibilities",
-            "description": "These are specific rules that apply to providers seeking FedRAMP Class A Certifications.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          },
-          "APP": {
-            "name": "Applying for FedRAMP Certification",
-            "description": "These rules apply to cloud service providers who have met all other relevant rules and are ready to apply for any FedRAMP Certification.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          },
-          "CCL": {
-            "name": "Changing Certification Class",
-            "description": "These rules apply to cloud service providers when changing their FedRAMP Certification Class.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          }
-        },
-        "20x": {
-          "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
-            "date": {
-              "obtain": "2026-07-04",
-              "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
-              "grace": {
-                "default": "2027-01-01",
-                "until_next_assessment": true
-              }
-            }
-          },
-          "subsets": {
-            "CSX": {
-              "name": "20x-Specific Provider Responsibilities",
-              "description": "These rules apply to providers for FedRAMP 20x Certifications.",
-              "applicability": {
-                "types": [
-                  "20x"
-                ],
-                "paths": [
-                  "Program"
-                ],
-                "classes": [
-                  "A"
-                ],
-                "affects": [
-                  "Providers"
-                ]
-              }
-            }
-          }
-        }
+        "name": "FedRAMP Certification"
       },
       "data": {
         "all": {
@@ -1662,112 +1911,37 @@
     },
     "IEC": {
       "info": {
-        "name": "Incident Evaluation and Communication",
-        "short_name": "IEC",
-        "web_name": "incident-evaluation-and-communication",
-        "purpose": "The Incident Evaluation and Communication rules explain how providers must communicate incident information to FedRAMP and government customers when they are affected by an incident or likely to be affected by an incident.",
-        "status": "stable",
-        "tag": "assurance",
-        "subsets": {
-          "CSO": {
-            "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers with FedRAMP Certifications of any type.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          }
-        },
-        "flows": [
-          {
-            "activity": "Incident Evaluation and Communication",
-            "description": "This workflow illustrates the process for evaluating incidents and persistently notifying all affected parties during the incident if it is a FedRAMP Reportable Incident.",
-            "steps": [
-              {
-                "from": "An incident is identified.",
-                "to": "IEC-CSO-EFR"
-              },
-              {
-                "from": "IEC-CSO-EFR",
-                "to": "Incident Evaluation and Communication is complete.",
-                "description": "No"
-              },
-              {
-                "from": "IEC-CSO-EFR",
-                "to": "IEC-CSO-EFI",
-                "description": "Yes, and the PAIN will be estimated."
-              },
-              {
-                "from": "IEC-CSO-EFR",
-                "to": "IEC-CSO-DPR",
-                "description": "Yes, but the PAIN will not be estimated."
-              },
-              {
-                "from": "IEC-CSO-DPR",
-                "to": "IEC-CSO-IIR",
-                "description": "Reporting clock starts, using default PAIN-5 timeframes for reporting."
-              },
-              {
-                "from": "IEC-CSO-EFI",
-                "to": "IEC-CSO-IIR",
-                "description": "Reporting clock starts, using estimated PAIN timeframes for reporting."
-              },
-              {
-                "from": "IEC-CSO-IIR",
-                "to": "IEC-CSO-OIR",
-                "description": "Ongoing persistent reporting until incident is resolved."
-              },
-              {
-                "from": "IEC-CSO-OIR",
-                "to": "IEC-CSO-FIR",
-                "description": "Incident is resolved."
-              },
-              {
-                "from": "IEC-CSO-FIR",
-                "to": "Incident Evaluation and Communication are complete."
-              }
-            ],
-            "nodes": {
-              "An incident is identified": "start",
-              "IEC-CSO-EFR": "decision",
-              "IEC-CSO-EFI": "decision",
-              "IEC-CSO-DPR": "process",
-              "IEC-CSO-IIR": "process",
-              "IEC-CSO-OIR": "process",
-              "IEC-CSO-FIR": "process",
-              "Incident Evaluation and Communication are complete.": "end"
-            }
-          }
-        ],
-        "20x": {
-          "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
-            "date": {
-              "obtain": "2026-07-04",
-              "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
-              "grace": {
-                "default": "2027-01-01",
-                "until_next_assessment": true
-              }
-            }
-          }
-        }
+        "name": "Incident Evaluation and Communication"
       },
       "data": {
         "all": {
+          "FRP": {
+            "IEC-FRP-ORV": {
+              "name": "Ongoing Review",
+              "statement": "FedRAMP MUST periodically review FedRAMP Incident Evaluation and Communication implementation with providers based on lack of reporting or other information.",
+              "corrective_actions": [
+                "FedRAMP will request a Corrective Action Plan when a provider is unaware of the rules or has failed to implement proper procedures.",
+                "FedRAMP will grant a 3 month grace period to implement proper procedures pending remediation and possible revocation of FedRAMP Certification."
+              ],
+              "force": "MUST",
+              "affects": [
+                "FedRAMP"
+              ],
+              "terms": [
+                "Incident"
+              ],
+              "updated": [
+                {
+                  "date": "2026-07-02",
+                  "comment": "Update terminology from \"Response\" to \"Communication\" in FedRAMP Incident Evaluation rules."
+                },
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            }
+          },
           "CSO": {
             "IEC-CSO-EFR": {
               "name": "Evaluate FedRAMP Reportability",
@@ -2209,48 +2383,7 @@
     },
     "IVV": {
       "info": {
-        "name": "Independent Verification and Validation",
-        "short_name": "IVV",
-        "web_name": "independent-verification-and-validation",
-        "purpose": "This ruleset explains the expectations for independent verification and validation assessments.",
-        "status": "stable",
-        "tag": "assurance",
-        "subsets": {},
-        "20x": {
-          "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
-            "date": {
-              "obtain": "2026-07-04",
-              "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
-              "grace": {
-                "default": "2027-01-01",
-                "until_next_assessment": true
-              }
-            }
-          },
-          "subsets": {
-            "CSX": {
-              "name": "20x-Specific Provider Responsibilities",
-              "description": "These rules apply to providers for FedRAMP 20x Certifications.",
-              "applicability": {
-                "types": [
-                  "20x"
-                ],
-                "paths": [
-                  "Program"
-                ],
-                "classes": [
-                  "A"
-                ],
-                "affects": [
-                  "Providers"
-                ]
-              }
-            }
-          }
-        }
+        "name": "Independent Verification and Validation"
       },
       "data": {
         "20x": {
@@ -2286,48 +2419,7 @@
     },
     "MAS": {
       "info": {
-        "name": "Minimum Assessment Scope",
-        "short_name": "MAS",
-        "web_name": "minimum-assessment-scope",
-        "purpose": "The Minimum Assessment Scope rules help providers define assessment boundaries narrowly enough to avoid unnecessary review of components that do not affect the offering's security. These rules still ensure the assessment includes the resources and connections needed to understand the offering's confidentiality, integrity, and availability.",
-        "status": "stable",
-        "tag": "boundary",
-        "subsets": {
-          "CSO": {
-            "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers for any type of FedRAMP Certification.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          }
-        },
-        "20x": {
-          "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
-            "date": {
-              "obtain": "2026-07-04",
-              "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
-              "grace": {
-                "default": "2027-01-01",
-                "until_next_assessment": true
-              }
-            }
-          }
-        }
+        "name": "Minimum Assessment Scope"
       },
       "data": {
         "all": {
@@ -2385,68 +2477,31 @@
     },
     "MKT": {
       "info": {
-        "name": "Marketplace Listing",
-        "short_name": "MKT",
-        "web_name": "marketplace-listing",
-        "purpose": "The Marketplace Listing rules define how FedRAMP decides which cloud service offerings, assessors, and advisors may be listed in the FedRAMP Marketplace. These rules help agencies and other customers rely on the Marketplace as a consistent source of eligible services and supporting organizations, while requiring listed organizations to supply accurate, accessible, and machine-readable information.",
-        "status": "stable",
-        "tag": "core",
-        "effective": {
-          "is": "required",
-          "current_status": "Consolidated Rules for 2026",
-          "date": {
-            "obtain": "2026-07-04",
-            "maintain": "2026-07-04",
-            "optional_adoption": "2026-07-04",
-            "grace": {
-              "default": "2026-07-04",
-              "until_next_assessment": false
-            }
-          }
-        },
-        "subsets": {
-          "CSO": {
-            "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers seeking a listing in the FedRAMP Marketplace.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          },
-          "IIP": {
-            "name": "Provider Responsibilities for Initial Implementation Phase Listings",
-            "description": "FedRAMP allows cloud service providers that are actively preparing to obtain a FedRAMP Certification to apply for listing in the FedRAMP Marketplace. All cloud service providers must obtain a Initial Implementation Phase Marketplace Listing before they can apply for FedRAMP Certification. These rules apply to providers seeking a Initial Implementation Phase listing in the FedRAMP Marketplace.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          }
-        }
+        "name": "Marketplace Listing"
       },
       "data": {
         "all": {
+          "FRP": {
+            "MKT-FRP-SOF": {
+              "name": "Scope of FedRAMP",
+              "statement": "FedRAMP MUST NOT list cloud service offerings in the Marketplace or perform any FedRAMP Certification activities unless it determines the cloud service offering is within the scope of FedRAMP.",
+              "reference": "Scope of FedRAMP",
+              "reference_url": "https://fedramp.gov/scope",
+              "force": "MUST NOT",
+              "affects": [
+                "FedRAMP"
+              ],
+              "terms": [
+                "Cloud Service Offering"
+              ],
+              "updated": [
+                {
+                  "date": "2026-06-24",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            }
+          },
           "CSO": {
             "MKT-CSO-MLR": {
               "name": "Marketplace Listing Requirements",
@@ -2584,68 +2639,7 @@
     },
     "SDR": {
       "info": {
-        "name": "Security Decision Record",
-        "short_name": "SDR",
-        "web_name": "security-decision-record",
-        "purpose": "The Security Decision Record replaced a traditional System Security Plan with a persistently maintained, verified, and validated record of the security decisions made by the cloud service provider over the lifecycle of their cloud service offering.",
-        "status": "stable",
-        "tag": "materials",
-        "subsets": {
-          "CSO": {
-            "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers for FedRAMP Certifications of any type.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          }
-        },
-        "20x": {
-          "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
-            "date": {
-              "obtain": "2026-07-04",
-              "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
-              "grace": {
-                "default": "2027-01-01",
-                "until_next_assessment": true
-              }
-            }
-          },
-          "subsets": {
-            "CSX": {
-              "name": "20x-Specific Provider Responsibilities",
-              "description": "These rules apply to providers for FedRAMP 20x Certifications.",
-              "applicability": {
-                "types": [
-                  "20x"
-                ],
-                "paths": [
-                  "Program"
-                ],
-                "classes": [
-                  "A"
-                ],
-                "affects": [
-                  "Providers"
-                ]
-              }
-            }
-          }
-        }
+        "name": "Security Decision Record"
       },
       "data": {
         "all": {
@@ -2774,65 +2768,7 @@
     },
     "VDR": {
       "info": {
-        "name": "Vulnerability Detection and Response",
-        "short_name": "VDR",
-        "web_name": "vulnerability-detection-and-response",
-        "purpose": "The Vulnerability Detection and Response rules require providers to continuously identify, analyze, prioritize, mitigate, and remediate vulnerabilities and related exposures through automated systems. These rules give providers flexibility in implementation while ensuring agencies receive the information needed to support ongoing authorization decisions.",
-        "status": "stable",
-        "tag": "boundary",
-        "effective": {
-          "is": "required",
-          "current_status": "Mandated by CISA BOD 26-04",
-          "date": {
-            "obtain": "2026-12-07",
-            "maintain": "2026-12-07",
-            "optional_adoption": "2026-07-04",
-            "grace": {
-              "default": "2027-03-07",
-              "until_next_assessment": false
-            }
-          }
-        },
-        "subsets": {
-          "CSO": {
-            "name": "General Provider Responsibilities",
-            "description": "These rules apply to all providers with FedRAMP Certifications of any type.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          },
-          "TFR": {
-            "name": "Timeframes",
-            "description": "These rules apply to timeframes for vulnerability detection and response.",
-            "applicability": {
-              "types": [
-                "20x"
-              ],
-              "paths": [
-                "Program",
-                "Agency"
-              ],
-              "classes": [
-                "A"
-              ],
-              "affects": [
-                "Providers"
-              ]
-            }
-          }
-        }
+        "name": "Vulnerability Detection and Response"
       },
       "data": {
         "all": {

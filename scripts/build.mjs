@@ -63,7 +63,7 @@ function renderRule([
     .filter(Boolean)
     .map(valueHtml)
     .join("");
-  return `<article id="${ruleId}" data-force="${escape(force)}">
+  return `<article id="${ruleId}" data-force="${escape(force)}" data-affects="${escape(metadata.affects.join("|"))}">
     <details><summary class="rule-id" aria-label="${ruleId}, supporting details">${ruleId}</summary>
     <div class="annotations"><a href="#${ruleId}">Permalink to ${ruleId}</a>${fields(metadata)}</div></details>
     <h3>${escape(name)}</h3><p>${escape(statement)}</p>${continuation}
@@ -95,6 +95,16 @@ const parts = {
   families: groups.length,
   source,
   baseline: escape(profile.version),
+  parties: [
+    ...new Set(
+      groups.flatMap((group) =>
+        group.rules.flatMap(([, rule]) => rule.affects),
+      ),
+    ),
+  ]
+    .sort()
+    .map((p) => "<option>" + escape(p) + "</option>")
+    .join(""),
   forces: forces.map((f) => "<option>" + escape(f) + "</option>").join(""),
 };
 writeFileSync(
