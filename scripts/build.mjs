@@ -1,0 +1,94 @@
+import { readFileSync, writeFileSync } from "node:fs";
+
+const profile = JSON.parse(
+  readFileSync(new URL("../data/profile.json", import.meta.url)),
+);
+const source = "https://github.com/FedRAMP/rules/tree/" + profile.revision;
+const escape = (value) =>
+  String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const label = (key) =>
+  key.replaceAll("_", " ").replace(/^./, (ch) => ch.toUpperCase());
+function valueHtml(value) {
+  if (Array.isArray(value))
+    return (
+      "<ul>" +
+      value.map((item) => "<li>" + valueHtml(item) + "</li>").join("") +
+      "</ul>"
+    );
+  if (value && typeof value === "object") return fields(value);
+  if (/^https?:\/\/[^\s]+$/.test(value))
+    return '<a href="' + escape(value) + '">' + escape(value) + "</a>";
+  return escape(value);
+}
+function fields(obj) {
+  return (
+    "<dl>" +
+    Object.entries(obj)
+      .map(
+        ([key, value]) =>
+          "<dt>" +
+          escape(label(key)) +
+          "</dt><dd>" +
+          valueHtml(value) +
+          "</dd>",
+      )
+      .join("") +
+    "</dl>"
+  );
+}
+const groups = Object.entries(profile.FRR).map(([key, { info, data }]) => {
+  const rules = Object.values(data).flatMap((bucket) =>
+    Object.values(bucket).flatMap((subset) => Object.entries(subset)),
+  );
+  return { key, name: info.name, rules };
+});
+const count = groups.reduce((sum, group) => sum + group.rules.length, 0);
+function renderRule([
+  id,
+  {
+    name,
+    statement,
+    force,
+    following_information,
+    following_information_bullets,
+    ...metadata
+  },
+]) {
+  return `<article id="${escape(id)}" data-force="${escape(force)}"><header><a class="rule-id" href="#${escape(id)}">${escape(id)}</a><span class="force">${escape(force)}</span></header><h3>${escape(name)}</h3><p>${escape(statement)}</p>${[following_information, following_information_bullets].filter(Boolean).map(valueHtml).join("")}<details><summary>Rule details</summary>${fields(metadata)}</details></article>`;
+}
+const index = groups
+  .map(
+    ({ key, name, rules }) =>
+      `<a href="#${key}"><b>${key}</b><span>${escape(name)}</span><small>${rules.length}</small></a>`,
+  )
+  .join("");
+const sections = groups
+  .map(
+    ({ key, name, rules }) =>
+      `<section id="${key}" class="family"><h2><span>${key}</span>${escape(name)}</h2>${rules.map(renderRule).join("")}</section>`,
+  )
+  .join("");
+const forces = [
+  ...new Set(groups.flatMap((g) => g.rules.map(([, rule]) => rule.force))),
+].sort();
+const template = readFileSync(
+  new URL("../template.html", import.meta.url),
+  "utf8",
+);
+const parts = {
+  index,
+  sections,
+  count,
+  families: groups.length,
+  source,
+  baseline: escape(profile.version),
+  forces: forces.map((f) => "<option>" + escape(f) + "</option>").join(""),
+};
+writeFileSync(
+  new URL("../docs/index.html", import.meta.url),
+  template.replace(/\{\{(\w+)\}\}/g, (_, key) => parts[key]),
+);
