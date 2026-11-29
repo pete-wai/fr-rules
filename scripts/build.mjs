@@ -22,7 +22,7 @@ function valueHtml(value) {
   if (value && typeof value === "object") return fields(value);
   if (/^https?:\/\/[^\s]+$/.test(value))
     return '<a href="' + escape(value) + '">' + escape(value) + "</a>";
-  return escape(value);
+  return escape(value).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 }
 function fields(obj) {
   return (
