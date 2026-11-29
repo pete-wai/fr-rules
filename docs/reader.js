@@ -1,36 +1,69 @@
 const form = document.querySelector("#filters");
 const status = document.querySelector("#status");
+const framework = form.querySelector("#framework");
+const classFilter = form.querySelector("#class");
+const supported = form.dataset.profiles.split("|");
 const groups = [...document.querySelectorAll(".family")].map((section) => ({
   section,
   link: document.querySelector('nav a[href="#' + section.id + '"]'),
   articles: [...section.querySelectorAll("article")].map((article) => ({
     article,
-    text: article.textContent.toLowerCase(),
+    versions: [...article.querySelectorAll(".version")].map((element) => ({
+      element,
+      pairs: element.dataset.profiles.split("|").map((pair) => pair.split(":")),
+      text: element.textContent.toLowerCase(),
+    })),
   })),
 }));
 function filter() {
-  const query = form.querySelector("input").value.toLowerCase().trim();
+  const type = framework.value;
+  for (const option of classFilter.options) {
+    option.disabled = Boolean(
+      type && option.value && !supported.includes(type + ":" + option.value),
+    );
+  }
+  if (classFilter.selectedOptions[0]?.disabled) classFilter.value = "";
+  const cls = classFilter.value;
+  const query = form.querySelector("#query").value.toLowerCase().trim();
   const force = form.querySelector("#force").value;
   const party = form.querySelector("#party").value;
   let count = 0;
   for (const { section, link, articles } of groups) {
     let matches = 0;
-    for (const { article, text } of articles) {
-      article.hidden =
-        !text.includes(query) ||
-        Boolean(force && article.dataset.force !== force) ||
-        Boolean(party && !article.dataset.affects.split("|").includes(party));
-      if (!article.hidden) matches++;
+    for (const { article, versions } of articles) {
+      let visible = false;
+      for (const { element, pairs, text } of versions) {
+        const applies = pairs.some(
+          ([t, c]) => (!type || t === type) && (!cls || c === cls),
+        );
+        element.hidden =
+          !applies ||
+          !text.includes(query) ||
+          Boolean(force && element.dataset.force !== force) ||
+          Boolean(party && !element.dataset.affects.split("|").includes(party));
+        if (!element.hidden) visible = true;
+      }
+      article.hidden = !visible;
+      if (visible) matches++;
     }
     section.hidden = link.hidden = matches === 0;
     link.querySelector("small").textContent = matches;
     count += matches;
   }
-  status.hidden = !(query || force || party);
+  status.hidden = !(type || cls || query || force || party);
   status.textContent = count
     ? count + (count === 1 ? " matching rule" : " matching rules")
     : "No matching rules. Try another search or clear the filters.";
 }
+const params = new URLSearchParams(location.search);
+for (const [param, control] of [
+  ["type", framework],
+  ["class", classFilter],
+]) {
+  if ([...control.options].some((option) => option.value === params.get(param)))
+    control.value = params.get(param);
+}
+filter();
 form.hidden = false;
 form.addEventListener("submit", (event) => event.preventDefault());
 form.addEventListener("input", filter);

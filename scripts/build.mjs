@@ -41,15 +41,31 @@ function fields(obj) {
     "</dl>"
   );
 }
-const groups = Object.entries(profile.FRR).map(([key, { info, data }]) => {
-  const rules = Object.values(data).flatMap((bucket) =>
-    Object.values(bucket).flatMap((subset) => Object.entries(subset)),
-  );
-  return { key, name: info.name, rules };
-});
+const groups = Object.entries(profile.groups)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([key, group]) => ({
+    key,
+    name: group.name,
+    rules: Object.entries(group.rules).sort(([a], [b]) => a.localeCompare(b)),
+  }));
+const allVersions = groups.flatMap((group) =>
+  group.rules.flatMap(([, variants]) => variants.map((v) => v.rule)),
+);
+function profileLabel(profiles) {
+  const byType = new Map();
+  for (const pair of profiles) {
+    const [type, cls] = pair.split(":");
+    if (!byType.has(type)) byType.set(type, []);
+    byType.get(type).push(cls);
+  }
+  return [...byType]
+    .map(([type, classes]) => type + " " + classes.join(", "))
+    .join(" · ");
+}
 const count = groups.reduce((sum, group) => sum + group.rules.length, 0);
-function renderRule([
+function renderVersion(
   id,
+  profiles,
   {
     name,
     statement,
@@ -60,7 +76,7 @@ function renderRule([
     following_information_bullets,
     ...metadata
   },
-]) {
+) {
   const ruleId = escape(id);
   const continuation = [following_information, following_information_bullets]
     .filter(Boolean)
@@ -68,14 +84,19 @@ function renderRule([
     .join("");
   const paragraphs = [note, ...(notes ?? [])]
     .filter(Boolean)
-    .map(text => `<p>${valueHtml(text)}</p>`)
+    .map((text) => `<p>${valueHtml(text)}</p>`)
     .join("");
-  const inlineNotes = paragraphs ? `<aside class="rule-notes" aria-label="Notes">${paragraphs}</aside>` : "";
-  return `<article id="${ruleId}" data-force="${escape(force)}" data-affects="${escape(metadata.affects.join("|"))}">
-    <details><summary class="rule-id" aria-label="${ruleId}, supporting details">${ruleId}</summary>
+  const inlineNotes = paragraphs
+    ? `<aside class="rule-notes" aria-label="Notes">${paragraphs}</aside>`
+    : "";
+  return `<div class="version" data-profiles="${escape(profiles.join("|"))}" data-force="${escape(force)}" data-affects="${escape(metadata.affects.join("|"))}">
+    <span class="profile-label">${escape(profileLabel(profiles))}</span><details><summary class="rule-id" aria-label="${ruleId}, supporting details">${ruleId}</summary>
     <div class="annotations"><a href="#${ruleId}">Permalink to ${ruleId}</a>${fields(metadata)}</div></details>
     <h3>${escape(name)}</h3><p>${escape(statement)}</p>${continuation}${inlineNotes}
-  </article>`;
+  </div>`;
+}
+function renderRule([id, variants]) {
+  return `<article id="${escape(id)}">${variants.map((v) => renderVersion(id, v.profiles, v.rule)).join("")}</article>`;
 }
 const index = groups
   .map(
@@ -89,16 +110,16 @@ const sections = groups
       `<section id="${key}" class="family"><h2><span>${key}</span>${escape(name)}</h2>${rules.map(renderRule).join("")}</section>`,
   )
   .join("");
-const forces = [
-  ...new Set(groups.flatMap((g) => g.rules.map(([, rule]) => rule.force))),
-].sort();
+const forces = [...new Set(allVersions.map((rule) => rule.force))].sort();
 const template = readFileSync(
   new URL("../template.html", import.meta.url),
   "utf8",
 );
 function assetUrl(file) {
   const bytes = readFileSync(new URL("../docs/" + file, import.meta.url));
-  return file + "?v=" + createHash("sha256").update(bytes).digest("hex").slice(0, 12);
+  return (
+    file + "?v=" + createHash("sha256").update(bytes).digest("hex").slice(0, 12)
+  );
 }
 const parts = {
   stylesheet: assetUrl("reader.css"),
@@ -109,13 +130,15 @@ const parts = {
   families: groups.length,
   source,
   baseline: escape(profile.version),
-  parties: [
-    ...new Set(
-      groups.flatMap((group) =>
-        group.rules.flatMap(([, rule]) => rule.affects),
-      ),
-    ),
-  ]
+  types: [...new Set(profile.profiles.map((p) => p.split(":")[0]))]
+    .map((t) => "<option>" + escape(t) + "</option>")
+    .join(""),
+  classes: [...new Set(profile.profiles.map((p) => p.split(":")[1]))]
+    .sort()
+    .map((c) => "<option>" + escape(c) + "</option>")
+    .join(""),
+  profiles: escape(profile.profiles.join("|")),
+  parties: [...new Set(allVersions.flatMap((rule) => rule.affects))]
     .sort()
     .map((p) => "<option>" + escape(p) + "</option>")
     .join(""),

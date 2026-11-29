@@ -1,12 +1,18 @@
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
 :root {
+  --sans: "Source Sans 3", system-ui, sans-serif;
   --blue: #1949d2;
   --line: #d8dde3;
   --ink: #151921;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   color: var(--ink);
   font:
-    100%/1.55 system-ui,
-    sans-serif;
+    100%/1.55 var(--sans);
   color-scheme: light;
 }
 * {
@@ -138,8 +144,7 @@ h1 span {
   color: #fff;
   padding-left: 0.16em;
   font:
-    500 4.6rem/0.99 Georgia,
-    serif;
+    600 4.6rem/0.99 var(--sans);
 }
 form {
   display: flex;
@@ -340,15 +345,13 @@ footer {
   }
 }
 
-article > p,
-article > ul {
+.version > p,
+.version > ul {
   max-width: 72ch;
   font:
-    1.095rem/1.55 Georgia,
-    "Times New Roman",
-    serif;
+    1.15rem/1.5 var(--sans);
 }
-article > p:last-child {
+.version > p:last-child {
   margin-bottom: 0;
 }
 article .rule-id {
@@ -413,11 +416,40 @@ article .rule-id:hover {
 
 .rule-notes {
   max-width: 72ch;
-  margin-top: .75rem;
+  margin-top: 0.75rem;
   border-left: 2px solid var(--line);
   padding-left: 1rem;
   color: #394354;
-  font: 1rem/1.55 Georgia, "Times New Roman", serif;
+  font:
+    1.05rem/1.5 var(--sans);
 }
-.rule-notes p { margin: 0; }
-.rule-notes p + p { margin-top: .5rem; }
+.rule-notes p {
+  margin: 0;
+}
+.rule-notes p + p {
+  margin-top: 0.5rem;
+}
+
+.profile-label {
+  float: right;
+  font: 0.79rem/1.65 var(--mono);
+  color: #475265;
+  margin-left: 0.75rem;
+}
+.version h3 {
+  clear: both;
+}
+.version + .version {
+  border-top: 1px dashed var(--line);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+@media (min-width: 741px) and (max-width: 1100px) {
+  form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  }
+  form label:first-child {
+    grid-column: 1/-1;
+  }
+}

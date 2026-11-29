@@ -1,7 +1,7 @@
-# Class A rules
+# FR Rules
 
-An unofficial static reader for the FedRAMP 20x Class A rules. Search the full text, filter by affected party and rule force, or follow a rule ID permalink. Click a rule ID to disclose its supporting fields and permalink. The full rule text and linked rule-set index are available without JavaScript.
+An unofficial static reader for the FedRAMP consolidated rules. Browse all rules or filter by type (20x or Rev5), class, affected party, force, and wording. Notes appear beneath the rule. Select its ID for supporting details and a permalink. The text and rule-set index work without JavaScript.
 
-The [pinned FedRAMP revision](https://github.com/FedRAMP/rules/tree/c08ddd375af90c6fbc609d63a57458dc48d791b7) comes from the pwx-59-refactor-class-a branch. Its tools/export-profile.ts validates fedramp-consolidated-rules.json and resolves the 20x A profile. The exporter selects providers. To cover all affected parties, the reader also uses the static preview’s subset, framework, class-applicability and field-resolution helpers. A build-time comparison requires every provider rule to match the official profile export in full. The reader uses the explicit affects field on each rule. KSIs and the definition collection are omitted.
+The reader uses [CR26.v33 from the pinned FedRAMP branch](https://github.com/FedRAMP/rules/tree/c08ddd375af90c6fbc609d63a57458dc48d791b7). The source publishes 20x classes A–C and Rev5 classes B–D. The build runs tools/export-profile.ts for each published profile and uses the static preview’s applicability and class-resolution helpers for all affected parties. It checks every resolved provider rule against its corresponding export. Identical records share a profile label. Different versions of a rule appear under the same ID and count once. The reader includes only FRR process rules.
 
-With Git and mise installed, run `mise install`, then `mise exec -- scripts/source.sh` to reproduce the profile and `mise exec -- node scripts/build.mjs` to rebuild the HTML. GitHub Pages publishes the docs directory on main.
+With Git, jq and mise installed, run `mise install`, `mise exec -- scripts/source.sh`, then `mise exec -- node scripts/build.mjs`. GitHub Pages serves the docs directory on main. Open `?type=20x&class=A` for the original Class A view.
