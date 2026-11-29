@@ -125,7 +125,7 @@ const index = groups
 const sections = groups
   .map(
     ({ key, name, rules }) =>
-      `<section id="${key}" class="family"><details class="ruleset" open><summary><h2><span>${key}</span>${escape(name)}</h2></summary>${renderRules(rules)}</details></section>`,
+      `<section id="${key}" class="family"><details class="ruleset"><summary><h2><span>${key}</span>${escape(name)}</h2></summary>${renderRules(rules)}</details></section>`,
   )
   .join("");
 const template = readFileSync(
