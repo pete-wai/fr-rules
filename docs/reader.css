@@ -430,12 +430,6 @@ article .rule-id:hover {
   margin-top: 0.5rem;
 }
 
-.profile-label {
-  float: right;
-  font: 0.79rem/1.65 var(--mono);
-  color: #475265;
-  margin-left: 0.75rem;
-}
 .version h3 {
   clear: both;
 }

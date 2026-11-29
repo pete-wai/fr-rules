@@ -92,8 +92,8 @@ function renderVersion(
     ? `<aside class="rule-notes" aria-label="Notes">${paragraphs}</aside>`
     : "";
   return `<div class="version" data-profiles="${escape(profiles.join("|"))}" data-force="${escape(force)}" data-affects="${escape(metadata.affects.join("|"))}">
-    <span class="profile-label">${escape(profileLabel(profiles))}</span><details><summary class="rule-id" aria-label="${ruleId}, supporting details">${ruleId}</summary>
-    <div class="annotations"><a href="#${escape(anchor)}">Permalink to ${ruleId}</a>${fields(metadata)}</div></details>
+    <details><summary class="rule-id" aria-label="${ruleId}, supporting details">${ruleId}</summary>
+    <div class="annotations"><a href="#${escape(anchor)}">Permalink to ${ruleId}</a>${fields({ profiles: profileLabel(profiles), ...metadata })}</div></details>
     <h3>${escape(name)}</h3><p>${escape(statement)}</p>${continuation}${inlineNotes}
   </div>`;
 }
