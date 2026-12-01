@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-revision=c08ddd375af90c6fbc609d63a57458dc48d791b7
+revision=eb429bf9262fedf723d3c1d46e2903348985abab
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 git -C "$work" init -q
